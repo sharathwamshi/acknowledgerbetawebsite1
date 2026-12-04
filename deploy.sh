@@ -2,7 +2,7 @@
 # =============================================================================
 #  Acknowledger First — beta website deploy (CloudPanel, static site)
 #  Domain : beta.acknowledgerfirst.com
-#  Repo   : acknowledgerbetawebsite (GitHub)
+#  Repo   : acknowledgerbetawebsite1 (GitHub)
 #
 #  Usage (on the server, as root or with sudo):
 #     sudo bash deploy.sh             # first run sets everything up, later runs update
@@ -21,7 +21,7 @@ set -euo pipefail
 DOMAIN="${DOMAIN:-beta.acknowledgerfirst.com}"
 SITE_USER="${SITE_USER:-acknbeta}"                      # CloudPanel site user (used only if the site is created by this script)
 GH_OWNER="${GH_OWNER:-sharathwamshi}"
-GH_REPO="${GH_REPO:-acknowledgerbetawebsite}"
+GH_REPO="${GH_REPO:-acknowledgerbetawebsite1}"
 BRANCH="${BRANCH:-main}"
 KEEP_RELEASES="${KEEP_RELEASES:-5}"
 INSTALL_SSL="${INSTALL_SSL:-yes}"                         # yes | no
