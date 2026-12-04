@@ -1,0 +1,47 @@
+/* =====================================================================
+   Acknowledger First — BRAND SETTINGS
+   Everything brand-specific lives here: fonts, colours, radii.
+   To match the live site exactly, change the values below only.
+   ===================================================================== */
+
+/* ---- Self-hosted fonts (assets/fonts) ---- */
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/caveat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/caveat-latin-700-normal.woff2) format('woff2')}
+
+/* ---- Design tokens ---- */
+:root{
+  /* Typography: --font-brand = headings & body, --font-note = handwritten sticky notes */
+  --font-brand: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-note: 'Caveat', 'Segoe Print', cursive;
+
+  /* Core palette */
+  --ink:#0B1B33;        /* primary text, dark sections */
+  --ink-2:#13284A;      /* cards on dark sections */
+  --muted:#4A5568;      /* body copy */
+  --muted-2:#5B6575;    /* captions */
+  --blue:#1747D1;       /* primary accent: links, eyebrows, buttons */
+  --blue-d:#0B2E8F;     /* accent hover */
+  --blue-l:#EEF3FF;     /* light accent surface */
+  --line:#E4E8EF;       /* borders */
+  --bg-soft:#F7F9FC;    /* soft section background */
+
+  /* Sticky-note colours */
+  --y:#FFE066; --p:#FFC9DE; --b:#BDE7FF; --g:#C8F2D4;
+
+  /* Code2Hire agent colours (pop-up ads) */
+  --hira:#1747D1; --isha:#7C3AED; --disha:#0F766E;
+
+  /* Header (dark so the full logo reads) */
+  --header-bg: rgba(11,27,51,.96); --header-text:#E6ECF5;
+
+  /* Paper & ink (notepads, sticky notes) */
+  --paper:#FFFEF6; --legal:#FFF5B5; --legal-line:#E6CF6E; --rule:#CFE0F5; --margin:#F2A3A3; --ink-pen:#1E3A8A;
+
+  /* Layout */
+  --wrap:1240px;
+}

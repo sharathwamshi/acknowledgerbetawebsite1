@@ -1,0 +1,130 @@
+/* =====================================================================
+   Acknowledger First — interactive widgets: Code2Hire agent ads + Acky mascot
+   ===================================================================== */
+/* ---------- Code2Hire agent ads: a small card Acky presents (corner card when Acky is away) ---------- */
+.acky-ad{position:fixed;left:0;top:0;z-index:9001;width:330px;max-width:calc(100vw - 20px);font-family:var(--font-brand)}
+.acky-ad[hidden]{display:none}
+.aa-card{position:relative;display:flex;gap:12px;padding:14px 14px 22px;background:#fff;border-radius:16px;border-top:4px solid var(--c,#1747D1);box-shadow:0 24px 44px -18px rgba(11,27,51,.5),0 2px 6px rgba(11,27,51,.1)}
+.acky-ad.side-right .aa-card::before,.acky-ad.side-left .aa-card::before{content:"";position:absolute;top:40px;width:14px;height:14px;background:#fff;transform:rotate(45deg);box-shadow:-2px 2px 3px rgba(11,27,51,.06)}
+.acky-ad.side-right .aa-card::before{left:-7px}
+.acky-ad.side-left .aa-card::before{right:-7px;box-shadow:2px -2px 3px rgba(11,27,51,.06)}
+.acky-ad.mode-corner .aa-card::before{display:none}
+.aa-obj{position:relative;flex:0 0 76px;height:76px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#24407A,#0B1B33)}
+.aa-obj canvas{width:76px;height:76px;display:block}
+.aa-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.aa-fallback svg{width:60px;height:60px}
+.acky-ad.no3d .aa-obj canvas{display:none}.acky-ad.no3d .aa-fallback{display:flex}
+.aa-body{display:flex;flex-direction:column;gap:2px;min-width:0;padding-right:28px}
+.aa-tag{font-size:9.5px;font-weight:800;letter-spacing:.13em;color:var(--muted-2)}
+.aa-name{font-size:20px;font-weight:800;color:var(--ink);line-height:1.1;margin-top:2px}
+.aa-role{font-size:12px;font-weight:700;color:var(--c,#1747D1)}
+.aa-line{font-size:13px;line-height:1.4;color:var(--muted);margin-top:3px}
+.aa-cta{margin-top:6px;font-size:13px;font-weight:800;color:var(--c,#1747D1);text-decoration:none;padding:4px 0}
+.aa-cta:hover{text-decoration:underline;text-underline-offset:3px}
+.aa-ring{position:absolute;top:10px;right:10px;width:30px;height:30px}
+.aa-ring svg{width:30px;height:30px;transform:rotate(-90deg)}
+.aa-ring circle{fill:none;stroke-width:4}.aa-ring .bg{stroke:#E7EBF1}.aa-ring .fg{stroke:var(--c,#1747D1);stroke-linecap:round}
+.aa-ring button{position:absolute;inset:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:11px;font-weight:800;cursor:pointer;border-radius:50%}
+.aa-ring button .x{display:none;font-size:16px}
+.aa-ring button:hover .n,.aa-ring button:focus-visible .n{display:none}.aa-ring button:hover .x,.aa-ring button:focus-visible .x{display:inline}
+.aa-mute{position:absolute;right:12px;bottom:6px;border:0;background:none;font:inherit;font-size:10.5px;color:var(--muted-2);text-decoration:underline;cursor:pointer;padding:2px 0}
+/* mini diary: cover opens, the page writes itself, cover closes, Acky tucks it away */
+.acky-ad{perspective:1100px}
+.aa-cover{position:absolute;inset:-4px 0 0 0;z-index:6;border-radius:16px;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background-color:#8A4A2B;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.05) 2px 4px),radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.14),transparent 60%),linear-gradient(90deg,rgba(0,0,0,.28),transparent 9%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#F4EDE4;
+  transition:transform .75s cubic-bezier(.45,.05,.3,1),opacity .25s .5s}
+.aa-stitch{position:absolute;inset:6px;border:1.5px dashed rgba(244,226,205,.55);border-radius:11px;pointer-events:none}
+.aa-cover img{width:34px;height:34px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9;margin-bottom:4px}
+.aa-cb{font-weight:800;font-size:15px;letter-spacing:.01em}
+.aa-ct{font-family:Georgia,'Times New Roman',serif;font-size:11.5px;opacity:.9}
+.aa-strap{position:absolute;right:-6px;top:50%;margin-top:-15px;width:46px;height:30px;border-radius:15px 0 0 15px;background:#7A3F23;box-shadow:-2px 3px 6px rgba(0,0,0,.35)}
+.aa-strap i{position:absolute;left:9px;top:8px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E8C77A,#9C7A2E)}
+.acky-ad.open .aa-cover{transform:rotateY(-172deg);opacity:0}
+.acky-ad.closing .aa-cover{transform:none;opacity:1;transition:transform .5s cubic-bezier(.45,.05,.3,1),opacity .05s}
+.aw{clip-path:inset(0 100% 0 0)}
+.acky-ad.writing .aw{animation:write .55s steps(22,end) forwards;animation-delay:calc(var(--i) * .32s + .1s)}
+.aa-obj canvas,.aa-fallback{opacity:0;transition:opacity .4s .15s}
+.acky-ad.open .aa-obj canvas,.acky-ad.open .aa-fallback{opacity:1}
+@media (prefers-reduced-motion:reduce){.aa-cover{display:none}.aw{clip-path:none}.aa-obj canvas,.aa-fallback{opacity:1}}
+/* pop out of Acky's hand, tuck back in */
+.acky-ad.in .aa-card{animation:aaIn .45s cubic-bezier(.2,1.4,.4,1) both}
+.acky-ad.side-right .aa-card{transform-origin:0 40px}.acky-ad.side-left .aa-card{transform-origin:100% 40px}
+.acky-ad.mode-corner .aa-card{transform-origin:0 100%}
+.acky-ad.out .aa-card{animation:aaOut .4s ease-in forwards}
+@keyframes aaIn{from{transform:scale(.15) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes aaOut{to{transform:scale(.12) rotate(6deg);opacity:0}}
+.acky-ad.mode-corner{left:20px!important;top:auto!important;bottom:20px}
+@media (max-width:720px){.acky-ad.mode-corner{left:10px!important;right:10px;bottom:10px;width:auto}}
+@media (prefers-reduced-motion:reduce){.acky-ad .aa-card{animation:none!important}}
+
+/* ---------- Mascot ---------- */
+#buddy{position:fixed;left:0;top:0;width:200px;height:240px;z-index:9000;pointer-events:none;will-change:transform;transform:translate3d(-400px,-400px,0)}
+#buddy canvas{width:100%;height:100%;display:block}
+#buddyHit{position:absolute;left:28%;width:44%;top:4%;height:74%;border:0;background:transparent;cursor:grab;pointer-events:auto;border-radius:40px;touch-action:none}
+#buddyHit:active{cursor:grabbing}
+#buddyHit:focus-visible{outline:3px dashed var(--blue);outline-offset:2px}
+.buddy-shadow{position:absolute;left:50%;bottom:6px;width:60%;height:12px;margin-left:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(11,27,51,.28),transparent);transition:opacity .3s,transform .3s}
+#bubble{position:fixed;z-index:9001;max-width:290px;min-width:200px;padding:20px 20px 16px;background:#FFF6C2;color:#1A1A1A;box-shadow:0 18px 30px -10px rgba(11,27,51,.35),0 2px 4px rgba(11,27,51,.12);border-radius:4px;font-size:15px;line-height:1.5;opacity:0;transform:translateY(8px) scale(.94);transition:opacity .22s,transform .22s cubic-bezier(.3,1.6,.5,1);pointer-events:none;left:0;top:0}
+#bubble.show{opacity:1;transform:none;pointer-events:auto}
+#bubble::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;margin-left:-27px;background:rgba(255,255,255,.65);transform:rotate(-3deg)}
+#bubble .who{font-family:var(--font-note);font-size:22px;font-weight:700;line-height:1;margin-bottom:6px;color:#3A4659}
+#bubble .msg{margin:0}
+#bubble .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#bubble .acts button{font:inherit;font-size:14px;font-weight:600;padding:9px 12px;border-radius:8px;border:1px solid rgba(11,27,51,.2);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
+#bubble .acts button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+#bubble .acts button:hover{transform:translateY(-1px)}
+#bubble .x{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:transparent;font-size:20px;line-height:1;cursor:pointer;color:#3A4659;border-radius:6px}
+#bubble .x:hover{background:rgba(0,0,0,.06)}
+#dock{position:fixed;right:20px;bottom:20px;z-index:9000;display:none}
+#dock.show{display:inline-flex}
+.puff{position:fixed;width:16px;height:16px;border-radius:50%;background:rgba(160,172,190,.55);pointer-events:none;z-index:8999;animation:puff .8s ease-out forwards}
+@keyframes puff{to{transform:scale(2.6) translateY(-10px);opacity:0}}
+.confetti{position:fixed;width:14px;height:14px;z-index:9002;pointer-events:none;animation:fall 1.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.8}}
+
+/* ---------- Acky emotes (hearts, stars, music notes, Zzz…) ---------- */
+.emote{position:fixed;z-index:9002;pointer-events:none;font-family:var(--font-note);font-weight:700;font-size:28px;line-height:1;color:var(--blue);
+  text-shadow:0 2px 0 #fff,0 0 6px rgba(255,255,255,.9);animation:emoteUp 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+.emote.heart{color:#E11D48;font-size:30px}
+.emote.star{color:#F59E0B;font-size:30px}
+.emote.note-e{color:#7C3AED}
+.emote.q,.emote.bang{color:var(--ink);font-size:38px}
+.emote.zz{color:#64748B;font-size:26px;animation-duration:2s}
+.emote.txt{color:#C2410C;font-size:26px}
+@keyframes emoteUp{0%{transform:translate(0,0) scale(.4) rotate(-10deg);opacity:0}
+  15%{opacity:1;transform:translate(calc(var(--dx)*.2),-14px) scale(1.15) rotate(6deg)}
+  100%{transform:translate(var(--dx),-90px) scale(.9) rotate(-6deg);opacity:0}}
+
+/* ===== vertical pocket diary (portrait) ===== */
+.acky-ad{width:206px}
+.acky-ad .aa-card{flex-direction:column;align-items:center;text-align:center;gap:10px;min-height:300px;padding:34px 16px 34px 24px;
+  border-top:0;border-radius:5px 14px 14px 5px;
+  background:linear-gradient(90deg,rgba(60,35,20,.22),rgba(60,35,20,.06) 8px,transparent 16px),
+    repeating-linear-gradient(180deg,transparent 0 23px,rgba(23,71,209,.09) 23px 24px) 0 118px/100% calc(100% - 150px) no-repeat,
+    var(--paper,#FFFEF6);
+  box-shadow:0 26px 44px -18px rgba(11,27,51,.55),0 2px 5px rgba(11,27,51,.12),inset 0 0 0 1px rgba(11,27,51,.06),
+    3px 3px 0 -1px #F3EEDF,5px 5px 0 -2px #E9E2CF}          /* page block edges */
+.acky-ad .aa-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,#5E2F18,#8A4A2B)}  /* spine */
+.acky-ad .aa-obj{flex:0 0 auto;width:92px;height:92px;border-radius:50%;box-shadow:0 10px 18px -10px rgba(11,27,51,.7)}
+.acky-ad .aa-obj canvas{width:92px;height:92px;border-radius:50%}
+.acky-ad .aa-fallback svg{width:66px;height:66px}
+.acky-ad .aa-body{align-items:center;padding-right:0;gap:3px}
+.acky-ad .aa-tag{font-size:9px}
+.acky-ad .aa-name{font-size:22px}
+.acky-ad .aa-line{font-size:12.5px;line-height:1.45}
+.acky-ad .aa-cta{font-size:12.5px;margin-top:8px}
+.acky-ad .aa-ring{top:8px;right:8px;width:28px;height:28px}
+.acky-ad .aa-ring svg{width:28px;height:28px}
+.acky-ad .aa-mute{left:0;right:0;bottom:9px;text-align:center}
+.aa-ribbon{position:absolute;bottom:-18px;left:36px;width:10px;height:30px;background:var(--c,#1747D1);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:-1;opacity:.9}
+/* cover: portrait leather with a vertical elastic band */
+.acky-ad .aa-cover{inset:0;border-radius:5px 14px 14px 5px;gap:6px;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.05) 2px 4px),radial-gradient(120% 80% at 30% 15%,rgba(255,255,255,.16),transparent 60%),linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.08) 7px,transparent 14px)}
+.acky-ad .aa-stitch{inset:8px 8px 8px 14px;border-radius:4px 9px 9px 4px}
+.acky-ad .aa-cover img{width:40px;height:40px;margin-bottom:6px}
+.acky-ad .aa-cb{font-size:15px;line-height:1.2;max-width:120px;text-align:center}
+.acky-ad .aa-strap{left:auto;right:22px;top:-3px;bottom:-3px;margin:0;width:9px;height:auto;border-radius:2px;background:linear-gradient(90deg,#3B1E10,#5A2D18,#3B1E10);box-shadow:1px 0 3px rgba(0,0,0,.4)}
+.acky-ad .aa-strap i{display:none}
+.acky-ad.side-right .aa-card::before,.acky-ad.side-left .aa-card::before{top:60px;background:var(--paper,#FFFEF6)}
+@media (max-width:720px){.acky-ad.mode-corner{right:auto;width:206px}}

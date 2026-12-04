@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Globe with Bengaluru and Kuala Lumpur offices">
+<style>.m{transform-box:fill-box;transform-origin:50% 50%;animation:m 6s linear infinite}.m2{animation-delay:-2s}.m3{animation-delay:-4s}
+@keyframes m{0%{transform:scaleX(1)}50%{transform:scaleX(.05)}100%{transform:scaleX(1)}}
+.orb{transform-origin:200px 200px;animation:o 10s linear infinite}@keyframes o{to{transform:rotate(360deg)}}
+.p{transform-box:fill-box;transform-origin:50% 50%;animation:p 1.6s ease-out infinite}@keyframes p{from{transform:scale(.5);opacity:.9}to{transform:scale(2.4);opacity:0}}</style>
+<circle cx="200" cy="200" r="150" fill="#0F2A5C"/><circle cx="200" cy="200" r="165" fill="none" stroke="#3D6BFF" stroke-opacity=".25" stroke-width="10"/>
+<g fill="none" stroke="#9DB5FF" stroke-opacity=".45" stroke-width="1.5"><ellipse class="m" cx="200" cy="200" rx="150" ry="150"/><ellipse class="m m2" cx="200" cy="200" rx="150" ry="150"/><ellipse class="m m3" cx="200" cy="200" rx="150" ry="150"/>
+<path d="M50 200h300M70 130h260M70 270h260"/></g>
+<circle cx="238" cy="178" r="6" fill="#FFE066"/><circle class="p" cx="238" cy="178" r="6" fill="none" stroke="#FFE066" stroke-width="2"/>
+<circle cx="282" cy="214" r="6" fill="#FFE066"/><circle class="p" cx="282" cy="214" r="6" fill="none" stroke="#FFE066" stroke-width="2"/>
+<path d="M238 178Q270 160 282 214" fill="none" stroke="#FFE066" stroke-width="2.5" stroke-dasharray="5 5"/>
+<g class="orb"><ellipse cx="200" cy="200" rx="190" ry="190" fill="none" stroke="#9DB5FF" stroke-opacity=".3"/>
+<circle cx="390" cy="200" r="9" fill="#BDE7FF"/><circle cx="10" cy="200" r="9" fill="#FFE066"/><circle cx="200" cy="10" r="9" fill="#C8F2D4"/><circle cx="200" cy="390" r="9" fill="#FFC9DE"/></g>
+</svg>

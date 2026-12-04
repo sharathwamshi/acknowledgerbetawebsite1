@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Badge being scanned at a campus drive">
+<style>
+.scan{animation:s 2.4s ease-in-out infinite}@keyframes s{0%,100%{transform:translateY(0)}50%{transform:translateY(86px)}}
+.ok{transform-box:fill-box;transform-origin:50% 50%;animation:o 2.4s ease-in-out infinite}@keyframes o{0%,40%{transform:scale(0)}55%{transform:scale(1.2)}65%,90%{transform:scale(1)}100%{transform:scale(0)}}
+.q{animation:q 2.4s linear infinite}@keyframes q{from{transform:translateX(0)}to{transform:translateX(-46px)}}
+</style>
+<rect x="70" y="40" width="160" height="190" rx="16" fill="#fff"/><rect x="70" y="40" width="160" height="36" rx="16" fill="#E8613C"/><rect x="70" y="60" width="160" height="16" fill="#E8613C"/>
+<rect x="132" y="30" width="36" height="16" rx="6" fill="#C9D1DE"/>
+<text x="150" y="64" text-anchor="middle" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:12px;font-weight:800;letter-spacing:.1em" fill="#fff">CANDIDATE</text>
+<rect x="110" y="92" width="10" height="10" fill="#0B1B33"/><rect x="122" y="92" width="10" height="10" fill="#0B1B33"/><rect x="134" y="92" width="10" height="10" fill="#0B1B33"/><rect x="146" y="92" width="10" height="10" fill="#0B1B33"/><rect x="158" y="92" width="10" height="10" fill="#0B1B33"/><rect x="182" y="92" width="10" height="10" fill="#0B1B33"/><rect x="122" y="104" width="10" height="10" fill="#0B1B33"/><rect x="146" y="104" width="10" height="10" fill="#0B1B33"/><rect x="158" y="104" width="10" height="10" fill="#0B1B33"/><rect x="170" y="104" width="10" height="10" fill="#0B1B33"/><rect x="182" y="104" width="10" height="10" fill="#0B1B33"/><rect x="122" y="116" width="10" height="10" fill="#0B1B33"/><rect x="146" y="116" width="10" height="10" fill="#0B1B33"/><rect x="170" y="116" width="10" height="10" fill="#0B1B33"/><rect x="182" y="116" width="10" height="10" fill="#0B1B33"/><rect x="110" y="128" width="10" height="10" fill="#0B1B33"/><rect x="122" y="128" width="10" height="10" fill="#0B1B33"/><rect x="146" y="128" width="10" height="10" fill="#0B1B33"/><rect x="170" y="128" width="10" height="10" fill="#0B1B33"/><rect x="110" y="140" width="10" height="10" fill="#0B1B33"/><rect x="122" y="140" width="10" height="10" fill="#0B1B33"/><rect x="134" y="140" width="10" height="10" fill="#0B1B33"/><rect x="146" y="140" width="10" height="10" fill="#0B1B33"/><rect x="170" y="140" width="10" height="10" fill="#0B1B33"/><rect x="110" y="152" width="10" height="10" fill="#0B1B33"/><rect x="134" y="152" width="10" height="10" fill="#0B1B33"/><rect x="146" y="152" width="10" height="10" fill="#0B1B33"/><rect x="158" y="152" width="10" height="10" fill="#0B1B33"/><rect x="170" y="152" width="10" height="10" fill="#0B1B33"/><rect x="110" y="164" width="10" height="10" fill="#0B1B33"/><rect x="134" y="164" width="10" height="10" fill="#0B1B33"/><rect x="158" y="164" width="10" height="10" fill="#0B1B33"/><rect x="170" y="164" width="10" height="10" fill="#0B1B33"/><rect x="182" y="164" width="10" height="10" fill="#0B1B33"/>
+<rect x="104" y="196" width="92" height="9" rx="4.5" fill="#E7EBF1"/><rect x="118" y="211" width="64" height="7" rx="3.5" fill="#E7EBF1"/>
+<rect class="scan" x="98" y="86" width="104" height="4" rx="2" fill="#46C46A" opacity=".9"/>
+<g class="ok"><circle cx="222" cy="58" r="20" fill="#16A34A"/><path d="M212 58l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="q" fill="#fff" opacity=".9">
+<g transform="translate(60,262)"><circle r="8"/><rect x="-11" y="10" width="22" height="14" rx="7"/></g>
+<g transform="translate(106,262)"><circle r="8"/><rect x="-11" y="10" width="22" height="14" rx="7"/></g>
+<g transform="translate(152,262)"><circle r="8"/><rect x="-11" y="10" width="22" height="14" rx="7"/></g>
+<g transform="translate(198,262)"><circle r="8"/><rect x="-11" y="10" width="22" height="14" rx="7"/></g>
+<g transform="translate(244,262)"><circle r="8"/><rect x="-11" y="10" width="22" height="14" rx="7"/></g>
+<g transform="translate(290,262)"><circle r="8"/><rect x="-11" y="10" width="22" height="14" rx="7"/></g>
+</g>
+</svg>
